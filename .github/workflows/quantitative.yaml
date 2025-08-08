@@ -7,7 +7,7 @@ on:
     paths:
       - 'rules/**'
       - '.github/workflows/quantitative.yaml'
-  merge_group:
+  merge_group: null
 
 # Pin tool versions to prevent problems
 env:
@@ -16,7 +16,7 @@ env:
 permissions: {}
 jobs:
   regression:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         language: ["eng"]
@@ -45,9 +45,11 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.ftw/*.txt
-          key: ${{ matrix.language }}_news_${{ matrix.year }}_${{ matrix.size }}-sentences.txt
+          key: ${{ matrix.language }}_news_${{ matrix.year }}_${{ matrix.size 
+            }}-sentences.txt
 
-      - name: "Run tests for language: ${{ matrix.language }}, year: ${{ matrix.year}}, size: ${{ matrix.size }}, paranoia level: ${{ matrix.paranoia_level }}"
+      - name: "Run tests for language: ${{ matrix.language }}, year: ${{ matrix.year}},
+          size: ${{ matrix.size }}, paranoia level: ${{ matrix.paranoia_level }}"
         id: quantitative
         run: |
           ./ftw quantitative \
@@ -87,7 +89,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.ftw/*.txt
-          key: ${{ matrix.language }}_news_${{ matrix.year }}_${{ matrix.size }}-sentences.txt
+          key: ${{ matrix.language }}_news_${{ matrix.year }}_${{ matrix.size 
+            }}-sentences.txt
       - name: "Comment PR"
         uses: thollander/actions-comment-pull-request@v3
         with:
